@@ -61,7 +61,9 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' | 'setup' }) {
         setStoredToken(res.token);
         setUser(res.user);
         await refresh();
-        navigate(res.user.role === 'root' || res.user.role === 'admin' ? '/admin' : '/console');
+        const nextPath = searchParams.get('next');
+        const safeNext = nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//') ? nextPath : '/console';
+        navigate(safeNext);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : '请求失败');

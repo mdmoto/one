@@ -29,7 +29,7 @@ export function ConsoleLayout({ mode }: { mode: 'user' | 'admin' }) {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to={`/login?next=${encodeURIComponent(location.pathname)}`} replace />;
   }
 
   if (mode === 'admin' && user.role !== 'root' && user.role !== 'admin') {
@@ -55,7 +55,6 @@ export function ConsoleLayout({ mode }: { mode: 'user' | 'admin' }) {
   ];
 
   const items = mode === 'admin' ? adminNav : userNav;
-  const isAdmin = user.role === 'root' || user.role === 'admin';
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row">
@@ -95,13 +94,13 @@ export function ConsoleLayout({ mode }: { mode: 'user' | 'admin' }) {
             })}
           </nav>
 
-          {isAdmin && (
+          {mode === 'admin' && (
             <div className="mt-4 border-t border-neutral-200 pt-3">
               <Link
-                to={mode === 'admin' ? '/console' : '/admin'}
+                to="/console"
                 className="flex items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-medium text-neutral-700 transition hover:border-neutral-400 hover:text-neutral-950"
               >
-                {mode === 'admin' ? '切换至个人控制台' : '进入商业管理后台'}
+                返回个人控制台
               </Link>
             </div>
           )}

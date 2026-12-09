@@ -1,4 +1,4 @@
-import { LogOut, Menu, ShieldCheck, Wallet, X } from 'lucide-react';
+import { LogOut, Menu, Wallet, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { formatUsd } from '../../shared/billing';
@@ -15,8 +15,6 @@ export function Navbar() {
     { to: '/pricing', label: '模型与费率' },
     { to: '/docs', label: '接入指南' },
   ];
-
-  const isAdmin = user?.role === 'root' || user?.role === 'admin';
 
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/85 backdrop-blur-md">
@@ -68,19 +66,6 @@ export function Navbar() {
                 }`}
               >
                 控制台
-              </Link>
-            )}
-            {isAdmin && (
-              <Link
-                to="/admin"
-                className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-[13px] font-medium transition ${
-                  location.pathname.startsWith('/admin')
-                    ? 'bg-neutral-950 text-white shadow-sm'
-                    : 'text-neutral-600 hover:text-neutral-950'
-                }`}
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                管理后台
               </Link>
             )}
           </nav>
@@ -172,15 +157,6 @@ export function Navbar() {
                 >
                   用户控制台 ({formatUsd(user.quota, config?.quota_per_unit)})
                 </Link>
-                {isAdmin && (
-                  <Link
-                    to="/admin"
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-neutral-950 hover:bg-neutral-100"
-                  >
-                    管理后台
-                  </Link>
-                )}
                 <button
                   type="button"
                   onClick={async () => {
