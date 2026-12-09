@@ -70,14 +70,14 @@ npx cf auth login
 npm run deploy
 
 # 3. 按需设置生产环境 Secrets（如 OAuth / Turnstile / 强会话密钥）
-npx wrangler secret put SESSION_SECRET
-npx wrangler secret put ADMIN_INIT_SECRET
-npx wrangler secret put GITHUB_CLIENT_ID
-npx wrangler secret put GITHUB_CLIENT_SECRET
-npx wrangler secret put GOOGLE_CLIENT_ID
-npx wrangler secret put GOOGLE_CLIENT_SECRET
-npx wrangler secret put TURNSTILE_SITE_KEY
-npx wrangler secret put TURNSTILE_SECRET_KEY
+npx wrangler secret put SESSION_SECRET --name one-lazzor
+npx wrangler secret put ADMIN_INIT_SECRET --name one-lazzor
+npx wrangler secret put GITHUB_CLIENT_ID --name one-lazzor
+npx wrangler secret put GITHUB_CLIENT_SECRET --name one-lazzor
+npx wrangler secret put GOOGLE_CLIENT_ID --name one-lazzor
+npx wrangler secret put GOOGLE_CLIENT_SECRET --name one-lazzor
+npx wrangler secret put TURNSTILE_SITE_KEY --name one-lazzor
+npx wrangler secret put TURNSTILE_SECRET_KEY --name one-lazzor
 ```
 
 ### 方式二：GitHub Actions / Cloudflare Git 自动部署

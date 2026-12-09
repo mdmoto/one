@@ -62,6 +62,25 @@ function parseJsonSafe(raw: string): Record<string, unknown> {
   }
 }
 
+async function readBoundedText(res: Response, maxBytes = 8192): Promise<string> {
+  if (!res.body) return res.statusText || '';
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let total = 0;
+  let out = '';
+  try {
+    while (total < maxBytes) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      out += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+  return out.slice(0, maxBytes);
+}
+
 function buildErrorBody(protocol: ClientProtocol, message: string, code = 'gateway_error', type = 'api_error') {
   if (protocol === 'anthropic_messages') {
     return {
@@ -540,7 +559,7 @@ export async function handleRelayRequest(
 
       if (!upstreamRes.ok) {
         lastErrorStatus = upstreamRes.status;
-        lastErrorText = await upstreamRes.text().catch(() => upstreamRes.statusText);
+        lastErrorText = await readBoundedText(upstreamRes, 4096).catch(() => upstreamRes.statusText);
         if (channel.auto_ban === 1 && (upstreamRes.status === 401 || upstreamRes.status === 402)) {
           const nowSec = Math.floor(Date.now() / 1000);
           void runInBackground(

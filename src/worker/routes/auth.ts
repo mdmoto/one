@@ -2,6 +2,7 @@ import { Hono, type Context } from 'hono';
 import type { PublicUser } from '../../shared/types';
 import type { AppContext } from '../env';
 import {
+  constantTimeStringEqual,
   generateAffCode,
   generateApiKey,
   hashPassword,
@@ -80,7 +81,7 @@ authRoutes.post('/setup', async (c) => {
     initSecret?: string;
   };
 
-  if (c.env.ADMIN_INIT_SECRET && body.initSecret !== c.env.ADMIN_INIT_SECRET) {
+  if (c.env.ADMIN_INIT_SECRET && !(await constantTimeStringEqual(body.initSecret || '', c.env.ADMIN_INIT_SECRET))) {
     return c.json({ error: { message: '初始化密钥 ADMIN_INIT_SECRET 不正确' } }, 403);
   }
 

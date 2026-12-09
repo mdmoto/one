@@ -28,6 +28,14 @@ function timingSafeEqual(a: Uint8Array, b: Uint8Array): boolean {
   return diff === 0;
 }
 
+export async function constantTimeStringEqual(a: string, b: string): Promise<boolean> {
+  const [hashA, hashB] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(a)),
+    crypto.subtle.digest('SHA-256', encoder.encode(b)),
+  ]);
+  return timingSafeEqual(new Uint8Array(hashA), new Uint8Array(hashB));
+}
+
 export function randomBytesHex(length: number): string {
   const bytes = new Uint8Array(length);
   crypto.getRandomValues(bytes);

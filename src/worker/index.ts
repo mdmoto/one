@@ -107,7 +107,13 @@ export function createApp() {
   });
 
   app.onError((err, c) => {
-    console.error('Unhandled worker error:', err);
+    console.error(
+      JSON.stringify({
+        message: 'Unhandled worker error',
+        requestId: c.get('requestId'),
+        error: err instanceof Error ? err.message : String(err),
+      }),
+    );
     return c.json(
       {
         error: {
