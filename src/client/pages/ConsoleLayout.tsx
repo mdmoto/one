@@ -22,7 +22,7 @@ export function ConsoleLayout({ mode }: { mode: 'user' | 'admin' }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center text-sm text-slate-400">
+      <div className="flex min-h-[60vh] items-center justify-center text-sm text-neutral-500">
         正在加载会话...
       </div>
     );
@@ -60,15 +60,15 @@ export function ConsoleLayout({ mode }: { mode: 'user' | 'admin' }) {
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row">
       <aside className="w-full shrink-0 lg:w-60">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-3">
+        <div className="rounded-2xl border border-neutral-200 bg-white p-3">
           <div className="mb-3 flex items-center justify-between px-3 py-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
               {mode === 'admin' ? '商业管理后台' : '用户控制台'}
             </span>
             {mode === 'admin' ? (
-              <ShieldCheck className="h-4 w-4 text-violet-400" />
+              <ShieldCheck className="h-4 w-4 text-neutral-700" />
             ) : (
-              <Sliders className="h-4 w-4 text-cyan-400" />
+              <Sliders className="h-4 w-4 text-neutral-700" />
             )}
           </div>
 
@@ -84,10 +84,8 @@ export function ConsoleLayout({ mode }: { mode: 'user' | 'admin' }) {
                   to={item.to}
                   className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                     active
-                      ? mode === 'admin'
-                        ? 'bg-violet-500/15 text-violet-200 ring-1 ring-violet-500/30'
-                        : 'bg-cyan-500/15 text-cyan-200 ring-1 ring-cyan-500/30'
-                      : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'
+                      ? 'bg-neutral-950 text-white'
+                      : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -98,10 +96,10 @@ export function ConsoleLayout({ mode }: { mode: 'user' | 'admin' }) {
           </nav>
 
           {isAdmin && (
-            <div className="mt-4 border-t border-slate-800 pt-3">
+            <div className="mt-4 border-t border-neutral-200 pt-3">
               <Link
                 to={mode === 'admin' ? '/console' : '/admin'}
-                className="flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-800/60 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-500/40"
+                className="flex items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-medium text-neutral-700 transition hover:border-neutral-400 hover:text-neutral-950"
               >
                 {mode === 'admin' ? '切换至个人控制台' : '进入商业管理后台'}
               </Link>

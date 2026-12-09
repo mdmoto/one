@@ -34,7 +34,7 @@ export function TurnstileWidget({
       }
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
-        theme: 'dark',
+        theme: 'light',
         callback: (token) => onVerify(token),
         'expired-callback': () => onVerify(''),
       });

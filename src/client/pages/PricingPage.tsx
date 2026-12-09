@@ -60,35 +60,32 @@ export function PricingPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-bold text-white">模型目录与透明计费表</h1>
-          <p className="mt-2 text-sm text-slate-400">
-            统一配额标准：1 USD = 500,000 配额单位。选择下方会员分组或货币单位即可实时试算价格。
+          <h1 className="text-3xl font-semibold tracking-tight text-neutral-950">模型目录与计费表</h1>
+          <p className="mt-2 text-sm text-neutral-500">
+            统一配额标准：1 USD = 500,000 配额单位。选择会员分组或货币即可实时试算价格。
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowCny(!showCny)}
-            className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-cyan-500/50"
-          >
-            计价货币：{showCny ? `人民币 (1 USD = ¥${cnyRate})` : '美元 (USD)'}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setShowCny(!showCny)}
+          className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-xs font-medium text-neutral-800 hover:border-neutral-400"
+        >
+          计价货币：{showCny ? `人民币 (1 USD = ¥${cnyRate})` : '美元 (USD)'}
+        </button>
       </div>
 
-      {/* Filters & group simulator */}
-      <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-1.5">
           {providers.map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setProvider(p)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 provider === p
-                  ? 'bg-cyan-500/20 text-cyan-300 ring-1 ring-cyan-500/40'
-                  : 'bg-slate-800/70 text-slate-400 hover:text-white'
+                  ? 'bg-neutral-950 text-white'
+                  : 'bg-neutral-100 text-neutral-600 hover:text-neutral-950'
               }`}
             >
               {p === 'ALL' ? '全部厂商' : p}
@@ -98,20 +95,20 @@ export function PricingPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-neutral-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜索模型名称 / 标签..."
-              className="w-56 rounded-xl border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+              className="w-56 rounded-xl border border-neutral-200 bg-neutral-50 py-2 pl-9 pr-3 text-xs text-neutral-900 placeholder-neutral-400 focus:border-neutral-400 focus:bg-white focus:outline-none"
             />
           </div>
 
           <select
             value={selectedGroup}
             onChange={(e) => setSelectedGroup(e.target.value)}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 focus:border-cyan-500 focus:outline-none"
+            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs text-neutral-800 focus:border-neutral-400 focus:outline-none"
           >
             {groups.map((g) => (
               <option key={g.name} value={g.name}>
@@ -122,10 +119,10 @@ export function PricingPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50">
+      <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-900/90 text-xs uppercase text-slate-400">
+            <thead className="border-b border-neutral-200 bg-neutral-50 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
               <tr>
                 <th className="px-5 py-3.5">模型标识</th>
                 <th className="px-5 py-3.5">厂商</th>
@@ -137,29 +134,29 @@ export function PricingPage() {
                 <th className="px-5 py-3.5 text-right">操作</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-neutral-200/70">
               {filtered.map((m) => {
                 const inputUsd = usdPerMillionFromModelRatio(m.model_ratio) * activeGroup.ratio;
                 const outputUsd = inputUsd * m.completion_ratio;
                 const callUsd = m.fixed_price_usd * activeGroup.ratio;
 
                 return (
-                  <tr key={m.id} className="transition hover:bg-slate-800/35">
+                  <tr key={m.id} className="transition hover:bg-neutral-50/80">
                     <td className="px-5 py-4">
-                      <div className="font-mono font-medium text-white">{m.model_name}</div>
-                      {m.description && <div className="mt-0.5 text-xs text-slate-500">{m.description}</div>}
+                      <div className="font-mono font-medium text-neutral-950">{m.model_name}</div>
+                      {m.description && <div className="mt-0.5 text-xs text-neutral-500">{m.description}</div>}
                     </td>
-                    <td className="px-5 py-4 text-slate-300">{m.provider}</td>
-                    <td className="px-5 py-4 font-mono text-xs text-slate-300">
+                    <td className="px-5 py-4 text-neutral-700">{m.provider}</td>
+                    <td className="px-5 py-4 font-mono text-xs text-neutral-600">
                       {formatContext(m.context_length)}
                     </td>
-                    <td className="px-5 py-4 font-mono text-cyan-300 tabular-nums">
+                    <td className="px-5 py-4 font-mono font-medium text-neutral-900 tabular-nums">
                       {m.billing_type === 'per_call' ? `${fmtPrice(callUsd)} / 次` : fmtPrice(inputUsd)}
                     </td>
-                    <td className="px-5 py-4 font-mono text-indigo-300 tabular-nums">
+                    <td className="px-5 py-4 font-mono text-neutral-600 tabular-nums">
                       {m.billing_type === 'per_call' ? '按次计费' : fmtPrice(outputUsd)}
                     </td>
-                    <td className="px-5 py-4 font-mono text-xs text-slate-400">
+                    <td className="px-5 py-4 font-mono text-xs text-neutral-500">
                       {m.billing_type === 'per_call' ? '—' : `${Math.round(m.cache_read_ratio * 100)}%`}
                     </td>
                     <td className="px-5 py-4">
@@ -177,7 +174,7 @@ export function PricingPage() {
               })}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-5 py-12 text-center text-sm text-slate-500">
+                  <td colSpan={8} className="px-5 py-12 text-center text-sm text-neutral-400">
                     未找到匹配的模型
                   </td>
                 </tr>

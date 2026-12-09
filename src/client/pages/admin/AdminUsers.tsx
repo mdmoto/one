@@ -65,36 +65,38 @@ export function AdminUsers() {
     await loadAll();
   };
 
+  const inputCls =
+    'w-full rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-neutral-950 focus:border-neutral-400 focus:bg-white focus:outline-none';
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">用户管理与会员分组倍率</h1>
-          <p className="mt-1 text-xs text-slate-400">支持快捷加减额度、切换 VIP 折扣分组及封禁风控用户。</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-950">用户管理与会员分组倍率</h1>
+          <p className="mt-1 text-xs text-neutral-500">支持快捷加减额度、切换 VIP 折扣分组及封禁风控用户。</p>
         </div>
 
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-neutral-400" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索用户名或邮箱..."
-            className="w-60 rounded-xl border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-xs text-white"
+            className="w-60 rounded-xl border border-neutral-200 bg-white py-2 pl-9 pr-3 text-xs text-neutral-900"
           />
         </div>
       </div>
 
-      {/* Group multiplier quick table */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {groups.map((g) => (
-          <div key={g.name} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-xs">
+          <div key={g.name} className="rounded-2xl border border-neutral-200 bg-white p-4 text-xs">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-white">{g.display_name}</span>
-              <code className="text-cyan-300">{g.name}</code>
+              <span className="font-semibold text-neutral-950">{g.display_name}</span>
+              <code className="text-neutral-500">{g.name}</code>
             </div>
             <div className="mt-3 flex items-center justify-between gap-2">
-              <span className="text-slate-400">费率倍率：</span>
+              <span className="text-neutral-500">费率倍率：</span>
               <input
                 type="number"
                 step="0.05"
@@ -104,17 +106,17 @@ export function AdminUsers() {
                   const val = Number(e.target.value);
                   if (val > 0 && val !== g.ratio) void updateGroupRatio(g, val);
                 }}
-                className="w-20 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-right font-mono text-white"
+                className="w-20 rounded-lg border border-neutral-200 bg-neutral-50 px-2 py-1 text-right font-mono text-neutral-950"
               />
             </div>
           </div>
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50">
+      <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 bg-slate-900/90 text-slate-400">
+            <thead className="border-b border-neutral-200 bg-neutral-50 text-neutral-500">
               <tr>
                 <th className="px-4 py-3">ID / 账号</th>
                 <th className="px-4 py-3">角色 / 分组</th>
@@ -125,21 +127,21 @@ export function AdminUsers() {
                 <th className="px-4 py-3 text-right">操作</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-neutral-200/70">
               {users.map((u) => (
-                <tr key={u.id} className="hover:bg-slate-800/30">
+                <tr key={u.id} className="hover:bg-neutral-50/80">
                   <td className="px-4 py-3.5">
-                    <div className="font-medium text-white">
+                    <div className="font-medium text-neutral-950">
                       #{u.id} {u.username}
                     </div>
-                    <div className="text-[11px] text-slate-500">{u.email || 'OAuth 用户'}</div>
+                    <div className="text-[11px] text-neutral-500">{u.email || 'OAuth 用户'}</div>
                   </td>
                   <td className="px-4 py-3.5">
                     <div className="flex items-center gap-1.5">
                       <StatusBadge tone={u.role === 'root' ? 'amber' : u.role === 'admin' ? 'cyan' : 'slate'}>
                         {u.role}
                       </StatusBadge>
-                      <span className="font-mono text-cyan-300">{u.user_group}</span>
+                      <span className="font-mono text-neutral-700">{u.user_group}</span>
                     </div>
                   </td>
                   <td className="px-4 py-3.5">
@@ -149,30 +151,30 @@ export function AdminUsers() {
                       <StatusBadge tone="red">封禁</StatusBadge>
                     )}
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-emerald-300">{formatUsd(u.quota)}</td>
-                  <td className="px-4 py-3.5 font-mono text-slate-300">{formatUsd(u.used_quota)}</td>
-                  <td className="px-4 py-3.5 font-mono text-slate-400">{u.request_count}</td>
+                  <td className="px-4 py-3.5 font-mono text-emerald-700">{formatUsd(u.quota)}</td>
+                  <td className="px-4 py-3.5 font-mono text-neutral-700">{formatUsd(u.used_quota)}</td>
+                  <td className="px-4 py-3.5 font-mono text-neutral-500">{u.request_count}</td>
                   <td className="px-4 py-3.5">
                     <div className="flex justify-end gap-1.5">
                       <button
                         type="button"
                         onClick={() => openManage(u)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-slate-200 hover:border-cyan-500/50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 px-2.5 py-1 text-neutral-700 hover:border-neutral-400"
                       >
-                        <DollarSign className="h-3.5 w-3.5 text-emerald-400" />
+                        <DollarSign className="h-3.5 w-3.5 text-emerald-600" />
                         调额 / 分组
                       </button>
                       {u.role !== 'root' && (
                         <button
                           type="button"
                           onClick={() => toggleBan(u)}
-                          className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:border-rose-500/50"
+                          className="rounded-lg border border-neutral-200 p-1.5 text-neutral-600 hover:border-rose-300"
                           title={u.status === 1 ? '封禁' : '解封'}
                         >
                           {u.status === 1 ? (
-                            <ShieldBan className="h-3.5 w-3.5 text-rose-400" />
+                            <ShieldBan className="h-3.5 w-3.5 text-rose-600" />
                           ) : (
-                            <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
+                            <UserCheck className="h-3.5 w-3.5 text-emerald-600" />
                           )}
                         </button>
                       )}
@@ -192,7 +194,7 @@ export function AdminUsers() {
       >
         <form onSubmit={handleSaveUser} className="space-y-4 text-xs">
           <div>
-            <label className="mb-1 block font-medium text-slate-300">
+            <label className="mb-1 block font-medium text-neutral-700">
               增减额度 (USD，正数加款，负数扣款，当前 {formatUsd(editingUser?.quota || 0)})
             </label>
             <input
@@ -200,15 +202,15 @@ export function AdminUsers() {
               step="0.01"
               value={addUsd}
               onChange={(e) => setAddUsd(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white"
+              className={inputCls}
             />
           </div>
           <div>
-            <label className="mb-1 block font-medium text-slate-300">所属会员分组</label>
+            <label className="mb-1 block font-medium text-neutral-700">所属会员分组</label>
             <select
               value={nextGroup}
               onChange={(e) => setNextGroup(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white"
+              className={inputCls}
             >
               {groups.map((g) => (
                 <option key={g.name} value={g.name}>
@@ -219,11 +221,11 @@ export function AdminUsers() {
           </div>
           {editingUser?.role !== 'root' && (
             <div>
-              <label className="mb-1 block font-medium text-slate-300">系统角色</label>
+              <label className="mb-1 block font-medium text-neutral-700">系统角色</label>
               <select
                 value={nextRole}
                 onChange={(e) => setNextRole(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white"
+                className={inputCls}
               >
                 <option value="user">普通用户 (user)</option>
                 <option value="admin">管理员 (admin)</option>
@@ -231,10 +233,10 @@ export function AdminUsers() {
             </div>
           )}
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setEditingUser(null)} className="rounded-xl border border-slate-700 px-4 py-2 text-slate-300">
+            <button type="button" onClick={() => setEditingUser(null)} className="rounded-full border border-neutral-300 px-4 py-2 text-neutral-700">
               取消
             </button>
-            <button type="submit" className="rounded-xl bg-cyan-400 px-5 py-2 font-semibold text-slate-950">
+            <button type="submit" className="rounded-full bg-neutral-950 px-5 py-2 font-medium text-white">
               保存变更
             </button>
           </div>

@@ -21,29 +21,31 @@ export function DocsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="mb-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-300">
+        <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
           <BookOpen className="h-3.5 w-3.5" />
-          开发者接入文档
+          Developer Guide
         </div>
-        <h1 className="mt-4 text-3xl font-bold text-white">快速接入 {config?.site_name || 'One Lazzor'}</h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950">
+          快速接入 {config?.site_name || 'One Lazzor'}
+        </h1>
+        <p className="mt-2 text-sm text-neutral-500">
           只需替换客户端的 Base URL 与 API Key，即可在 30 秒内完成迁移，无需改动业务代码。
         </p>
       </div>
 
       <section className="mb-10">
-        <h2 className="mb-4 text-lg font-semibold text-white">1. 主流 AI 编程工具与 SDK 示例</h2>
+        <h2 className="mb-4 text-base font-semibold text-neutral-950">1. 主流 AI 编程工具与 SDK 示例</h2>
         <CodeSnippetTabs domain={domain} />
       </section>
 
-      <section className="mb-10 rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-        <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-white">
-          <Terminal className="h-5 w-5 text-cyan-400" />
+      <section className="mb-10 rounded-2xl border border-neutral-200 bg-white p-6">
+        <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-neutral-950">
+          <Terminal className="h-4 w-4 text-neutral-700" />
           2. 鉴权请求头规范
         </h2>
-        <div className="space-y-2 text-sm text-slate-300">
+        <div className="space-y-2 text-sm text-neutral-600">
           <p>网关同时兼容以下四种标准鉴权传递方式：</p>
-          <ul className="list-inside list-disc space-y-1.5 font-mono text-xs text-cyan-200">
+          <ul className="list-inside list-disc space-y-1.5 font-mono text-xs text-neutral-800">
             <li>Authorization: Bearer sk-lz-xxxxxxxx</li>
             <li>x-api-key: sk-lz-xxxxxxxx （Anthropic / Claude Code 标准）</li>
             <li>x-goog-api-key: sk-lz-xxxxxxxx （Google Gemini SDK 标准）</li>
@@ -52,20 +54,20 @@ export function DocsPage() {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50">
-        <div className="border-b border-slate-800 px-6 py-4">
-          <h2 className="text-lg font-semibold text-white">3. 支持的网关端点列表</h2>
+      <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+        <div className="border-b border-neutral-200 px-6 py-4">
+          <h2 className="text-base font-semibold text-neutral-950">3. 支持的网关端点列表</h2>
         </div>
-        <div className="divide-y divide-slate-800/80">
+        <div className="divide-y divide-neutral-200/70">
           {endpoints.map((ep) => (
             <div key={ep.path} className="flex flex-col gap-1 px-6 py-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <span className="rounded bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">
+                <span className="rounded bg-neutral-900 px-2 py-0.5 font-mono text-[11px] font-medium text-white">
                   {ep.method}
                 </span>
-                <code className="text-sm text-white">{ep.path}</code>
+                <code className="text-sm text-neutral-900">{ep.path}</code>
               </div>
-              <span className="text-xs text-slate-400">{ep.desc}</span>
+              <span className="text-xs text-neutral-500">{ep.desc}</span>
             </div>
           ))}
         </div>

@@ -23,7 +23,7 @@ export function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen bg-[#070b14] text-slate-100">
+        <div className="min-h-screen bg-[#fafafa] text-[#111111]">
           <Navbar />
           <Routes>
             <Route path="/" element={<HomePage />} />

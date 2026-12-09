@@ -43,7 +43,7 @@ Model:    claude-sonnet-4-6 / gpt-5 / deepseek-chat / gemini-2.5-pro`,
     },
     {
       id: 'python',
-      label: 'Python OpenAI SDK',
+      label: 'Python SDK',
       note: '零代码改造，只需替换 base_url 与 api_key',
       code: `from openai import OpenAI
 
@@ -77,29 +77,32 @@ print(resp.choices[0].message.content)`,
   const current = tabs.find((t) => t.id === activeId) || tabs[0];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0a0f1c] shadow-xl">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/60 px-4 py-2.5">
-        <div className="flex flex-wrap gap-1.5">
+    <div className="overflow-hidden rounded-2xl border border-neutral-800 bg-[#0d0d0f] shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 bg-neutral-900/70 px-4 py-2.5">
+        <div className="flex flex-wrap gap-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveId(tab.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                 tab.id === activeId
-                  ? 'bg-cyan-500/20 text-cyan-300 ring-1 ring-cyan-500/40'
-                  : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                  ? 'bg-white text-neutral-950'
+                  : 'text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200'
               }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
-        <CopyButton text={current.code} />
+        <CopyButton
+          text={current.code}
+          className="!border-neutral-700 !bg-neutral-800 !text-neutral-200 hover:!border-neutral-500 hover:!text-white"
+        />
       </div>
-      <div className="p-4">
-        <p className="mb-3 text-xs text-slate-400">{current.note}</p>
-        <pre className="overflow-x-auto rounded-xl bg-black/50 p-4 text-xs leading-relaxed text-cyan-100">
+      <div className="p-5">
+        <p className="mb-3 text-xs text-neutral-400">{current.note}</p>
+        <pre className="overflow-x-auto rounded-xl bg-black/60 p-4 text-xs leading-relaxed text-neutral-100">
           <code>{current.code}</code>
         </pre>
       </div>
