@@ -2,7 +2,7 @@ import { Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { usdPerMillionFromModelRatio } from '../../shared/billing';
 import type { ModelPriceItem, UserGroupItem } from '../../shared/types';
-import { CopyButton, StatusBadge } from '../components/UiPrimitives';
+import { CopyButton } from '../components/UiPrimitives';
 import { apiFetch, formatContext } from '../lib/api';
 import { useAuth } from '../lib/auth';
 
@@ -130,7 +130,6 @@ export function PricingPage() {
                 <th className="px-5 py-3.5">输入 / 1M</th>
                 <th className="px-5 py-3.5">输出 / 1M</th>
                 <th className="px-5 py-3.5">缓存命中倍率</th>
-                <th className="px-5 py-3.5">渠道状态</th>
                 <th className="px-5 py-3.5 text-right">操作</th>
               </tr>
             </thead>
@@ -159,13 +158,6 @@ export function PricingPage() {
                     <td className="px-5 py-4 font-mono text-xs text-neutral-500">
                       {m.billing_type === 'per_call' ? '—' : `${Math.round(m.cache_read_ratio * 100)}%`}
                     </td>
-                    <td className="px-5 py-4">
-                      {m.available ? (
-                        <StatusBadge tone="green">在线 ({m.channel_count})</StatusBadge>
-                      ) : (
-                        <StatusBadge tone="slate">暂未绑定</StatusBadge>
-                      )}
-                    </td>
                     <td className="px-5 py-4 text-right">
                       <CopyButton text={m.model_name} label="复制 ID" />
                     </td>
@@ -174,7 +166,7 @@ export function PricingPage() {
               })}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-5 py-12 text-center text-sm text-neutral-400">
+                  <td colSpan={7} className="px-5 py-12 text-center text-sm text-neutral-400">
                     未找到匹配的模型
                   </td>
                 </tr>

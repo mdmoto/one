@@ -138,7 +138,6 @@ export function HomePage() {
                   <th className="px-5 py-3.5">上下文</th>
                   <th className="px-5 py-3.5">输入价 / 1M</th>
                   <th className="px-5 py-3.5">输出价 / 1M</th>
-                  <th className="px-5 py-3.5">通道状态</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200/70">
@@ -160,13 +159,6 @@ export function HomePage() {
                       </td>
                       <td className="px-5 py-3.5 font-mono text-neutral-600 tabular-nums">
                         {m.billing_type === 'per_call' ? '按次计费' : `$${outputUsd}`}
-                      </td>
-                      <td className="px-5 py-3.5">
-                        {m.available ? (
-                          <StatusBadge tone="green">在线 ({m.channel_count})</StatusBadge>
-                        ) : (
-                          <StatusBadge tone="slate">待配置渠道</StatusBadge>
-                        )}
                       </td>
                     </tr>
                   );
